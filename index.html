@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PureLeaf Essentials — Natural Skincare &amp; Haircare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <span>Free Shipping on orders above ₹499 &nbsp;|&nbsp; Use code <strong>GLOW10</strong> for 10% OFF</span>
+    <button type="button" class="offer-trigger-link" id="openOfferPopupBtn">View Offer</button>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">🌿</span>
+        <span class="brand-text">
+          <strong>PureLeaf</strong>
+          <small>Essentials</small>
+        </span>
+      </a>
+
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search Vitamin C, Face Wash, Hair Oil..."
+          aria-label="Search products"
+        />
+      </div>
+
+      <button type="button" class="cart-btn" id="openCartBtn" aria-label="Open shopping cart">
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Simple Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="hero-badge">100% Vegan &bull; Dermatologically Tested</span>
+        <h1>Everyday Clean Skincare &amp; Haircare</h1>
+        <p>
+          Gentle, effective formulas made with Vitamin C, Green Tea, Rice Water, and Botanical Extracts.
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary">Shop Bestsellers</a>
+          <button type="button" class="btn btn-outline" id="heroOfferBtn">Claim 10% Off</button>
+        </div>
+      </div>
+      <div class="hero-highlights">
+        <div class="highlight-card">
+          <strong>4.8 ★</strong>
+          <span>Customer Rating</span>
+        </div>
+        <div class="highlight-card">
+          <strong>Toxin-Free</strong>
+          <span>No Parabens or Sulfates</span>
+        </div>
+        <div class="highlight-card">
+          <strong>Fast Delivery</strong>
+          <span>Cash on Delivery Available</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <main class="container main-section" id="products">
+    <div class="toolbar">
+      <div class="category-pills" id="categoryPills" role="tablist" aria-label="Product categories">
+        <button type="button" class="pill active" data-category="All">All</button>
+        <button type="button" class="pill" data-category="Face Care">Face Care</button>
+        <button type="button" class="pill" data-category="Hair Care">Hair Care</button>
+        <button type="button" class="pill" data-category="Sun Care">Sun Care</button>
+        <button type="button" class="pill" data-category="Body Care">Body Care</button>
+      </div>
+
+      <div class="sort-wrap">
+        <label for="sortSelect">Sort:</label>
+        <select id="sortSelect">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+    <p class="empty-state hidden" id="emptyState">No matching products found. Try another keyword.</p>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>PureLeaf Essentials</strong>
+        <p>Demo E-Commerce Store &bull; Ready for GitHub &amp; Hostinger Auto-Deploy</p>
+      </div>
+      <div class="footer-meta">
+        <span>Support: support@example.com</span>
+        <span>&copy; 2026 PureLeaf Demo</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart Drawer -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Your Cart</h2>
+      <button type="button" class="icon-close" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="shipping-bar" id="shippingBar">Add ₹499 more for Free Shipping</div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="drawer-footer">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo code (try GLOW10)" />
+        <button type="button" class="btn btn-outline btn-sm" id="applyPromoBtn">Apply</button>
+      </div>
+      <p class="promo-msg" id="promoMsg"></p>
+
+      <div class="summary-rows">
+        <div class="summary-row"><span>Subtotal</span><span id="subtotalVal">₹0</span></div>
+        <div class="summary-row"><span>Discount</span><span id="discountVal">-₹0</span></div>
+        <div class="summary-row"><span>Shipping</span><span id="shippingVal">₹0</span></div>
+        <div class="summary-row total"><span>Total</span><span id="totalVal">₹0</span></div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full" id="checkoutBtn" disabled>
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop hidden" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="modal-card">
+      <button type="button" class="icon-close modal-close" id="closeQvBtn" aria-label="Close modal">&times;</button>
+      <div class="qv-body" id="qvBody"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop hidden" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card">
+      <button type="button" class="icon-close modal-close" id="closeCheckoutBtn" aria-label="Close checkout">&times;</button>
+      <h2 id="checkoutTitle">Checkout (Demo)</h2>
+      <form id="checkoutForm" class="checkout-form">
+        <label>
+          Full Name
+          <input type="text" id="custName" required placeholder="e.g. Aarav Patel" />
+        </label>
+        <label>
+          Mobile Number
+          <input type="tel" id="custPhone" required placeholder="10-digit mobile number" pattern="[0-9]{10}" />
+        </label>
+        <label>
+          Delivery Address
+          <textarea id="custAddress" rows="2" required placeholder="House no, Street, City, Pincode"></textarea>
+        </label>
+        <label>
+          Payment Method
+          <select id="payMethod">
+            <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+            <option value="UPI / Online (Demo)">UPI / Online (Demo)</option>
+          </select>
+        </label>
+        <div class="checkout-total">
+          Payable Total: <strong id="checkoutTotal">₹0</strong>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Place Order</button>
+      </form>
+      <div class="order-success hidden" id="orderSuccess">
+        <h3>Order Placed Successfully!</h3>
+        <p id="orderSuccessText"></p>
+        <button type="button" class="btn btn-primary" id="doneOrderBtn">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Welcome / Offer Pop-up Modal -->
+  <div class="modal-backdrop hidden" id="offerPopupModal" role="dialog" aria-modal="true" aria-labelledby="offerTitle">
+    <div class="modal-card offer-modal">
+      <button type="button" class="icon-close modal-close" id="closeOfferBtn" aria-label="Close offer">&times;</button>
+      <span class="hero-badge">Limited Time Offer</span>
+      <h2 id="offerTitle">Flat 10% OFF on Your First Order!</h2>
+      <p>Use coupon code <strong>GLOW10</strong> inside your cart to unlock an instant 10% discount.</p>
+      <div class="coupon-box">
+        <code>GLOW10</code>
+        <button type="button" class="btn btn-primary btn-sm" id="copyCouponBtn">Copy &amp; Shop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
