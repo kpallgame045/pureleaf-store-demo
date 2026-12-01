@@ -128,7 +128,8 @@ let state = {
   category: "All",
   search: "",
   sort: "featured",
-  promoApplied: false,
+  discountRate: 0,
+  promoCode: "",
   cart: JSON.parse(localStorage.getItem("pureleaf_cart") || "[]")
 };
 
@@ -276,7 +277,7 @@ function saveCart() {
 
 function getCartTotals() {
   const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const discount = state.promoApplied ? Math.round(subtotal * 0.1) : 0;
+  const discount = state.discountRate > 0 ? Math.round(subtotal * state.discountRate) : 0;
   const afterDiscount = subtotal - discount;
   const shipping = subtotal === 0 || afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
   const total = afterDiscount + shipping;
@@ -430,13 +431,20 @@ cartBackdrop.addEventListener("click", closeCart);
 
 applyPromoBtn.addEventListener("click", () => {
   const code = promoInput.value.trim().toUpperCase();
-  if (code === "GLOW10") {
-    state.promoApplied = true;
+  if (code === "GLOW20") {
+    state.discountRate = 0.2;
+    state.promoCode = "GLOW20";
+    promoMsg.textContent = "Coupon GLOW20 applied (20% OFF)!";
+    renderCart();
+  } else if (code === "GLOW10") {
+    state.discountRate = 0.1;
+    state.promoCode = "GLOW10";
     promoMsg.textContent = "Coupon GLOW10 applied (10% OFF)!";
     renderCart();
   } else {
-    state.promoApplied = false;
-    promoMsg.textContent = "Invalid code. Try GLOW10.";
+    state.discountRate = 0;
+    state.promoCode = "";
+    promoMsg.textContent = "Invalid code. Try GLOW20.";
     renderCart();
   }
 });
@@ -467,7 +475,8 @@ checkoutForm.addEventListener("submit", (e) => {
   orderSuccess.classList.remove("hidden");
 
   state.cart = [];
-  state.promoApplied = false;
+  state.discountRate = 0;
+  state.promoCode = "";
   saveCart();
   renderCart();
 });
@@ -487,14 +496,18 @@ offerPopupModal.addEventListener("click", (e) => {
   if (e.target === offerPopupModal) offerPopupModal.classList.add("hidden");
 });
 copyCouponBtn.addEventListener("click", () => {
-  promoInput.value = "GLOW10";
-  state.promoApplied = true;
-  promoMsg.textContent = "Coupon GLOW10 applied (10% OFF)!";
+  promoInput.value = "GLOW20";
+  state.discountRate = 0.2;
+  state.promoCode = "GLOW20";
+  promoMsg.textContent = "Coupon GLOW20 applied (20% OFF)!";
   renderCart();
   offerPopupModal.classList.add("hidden");
-  showToast("Coupon GLOW10 applied!");
+  showToast("20% OFF Coupon GLOW20 applied!");
 });
 
 // Initial Render
 renderProducts();
 renderCart();
+
+// Auto-open 20% OFF Offer Pop-up on page load
+setTimeout(openOfferModal, 600);

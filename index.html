@@ -12,8 +12,8 @@
 <body>
   <!-- Top Announcement Bar -->
   <div class="announcement-bar">
-    <span>Free Shipping on orders above ₹499 &nbsp;|&nbsp; Use code <strong>GLOW10</strong> for 10% OFF</span>
-    <button type="button" class="offer-trigger-link" id="openOfferPopupBtn">View Offer</button>
+    <span>Free Shipping on orders above ₹499 &nbsp;|&nbsp; Use code <strong>GLOW20</strong> for 20% OFF</span>
+    <button type="button" class="offer-trigger-link" id="openOfferPopupBtn">20% Off Offer</button>
   </div>
 
   <!-- Header -->
@@ -54,7 +54,7 @@
         </p>
         <div class="hero-actions">
           <a href="#products" class="btn btn-primary">Shop Bestsellers</a>
-          <button type="button" class="btn btn-outline" id="heroOfferBtn">Claim 10% Off</button>
+          <button type="button" class="btn btn-outline" id="heroOfferBtn">Claim 20% Off</button>
         </div>
       </div>
       <div class="hero-highlights">
@@ -127,7 +127,7 @@
 
     <div class="drawer-footer">
       <div class="promo-row">
-        <input type="text" id="promoInput" placeholder="Promo code (try GLOW10)" />
+        <input type="text" id="promoInput" placeholder="Promo code (try GLOW20)" />
         <button type="button" class="btn btn-outline btn-sm" id="applyPromoBtn">Apply</button>
       </div>
       <p class="promo-msg" id="promoMsg"></p>
@@ -191,16 +191,19 @@
     </div>
   </div>
 
-  <!-- Welcome / Offer Pop-up Modal -->
+  <!-- Welcome / 20% OFF Offer Pop-up Modal -->
   <div class="modal-backdrop hidden" id="offerPopupModal" role="dialog" aria-modal="true" aria-labelledby="offerTitle">
     <div class="modal-card offer-modal">
-      <button type="button" class="icon-close modal-close" id="closeOfferBtn" aria-label="Close offer">&times;</button>
-      <span class="hero-badge">Limited Time Offer</span>
-      <h2 id="offerTitle">Flat 10% OFF on Your First Order!</h2>
-      <p>Use coupon code <strong>GLOW10</strong> inside your cart to unlock an instant 10% discount.</p>
-      <div class="coupon-box">
-        <code>GLOW10</code>
-        <button type="button" class="btn btn-primary btn-sm" id="copyCouponBtn">Copy &amp; Shop</button>
+      <button type="button" class="icon-close modal-close offer-close-btn" id="closeOfferBtn" aria-label="Close offer">&times;</button>
+      <img src="assets/offer-20-popup.jpg" alt="PureLeaf Essentials 20% OFF on Skincare Products" class="offer-banner-img" />
+      <div class="offer-content">
+        <span class="hero-badge">Special Offer</span>
+        <h2 id="offerTitle">Flat 20% OFF on All Products!</h2>
+        <p>Use coupon code <strong>GLOW20</strong> in your cart to unlock an instant 20% discount on every product.</p>
+        <div class="coupon-box">
+          <code>GLOW20</code>
+          <button type="button" class="btn btn-primary btn-sm" id="copyCouponBtn">Claim 20% OFF</button>
+        </div>
       </div>
     </div>
   </div>
