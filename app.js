@@ -11,6 +11,7 @@ const PRODUCTS = [
     bg: "#fef3c7",
     bottleColor: "#f59e0b",
     shape: "dropper",
+    image: "assets/vitamin-c-serum.png",
     description:
       "Lightweight daily serum with Vitamin C and Mandarin extract to brighten dull skin and fade dark spots."
   },
@@ -211,6 +212,13 @@ function buildProductSvg(product) {
     </svg>`;
 }
 
+function renderProductVisual(product) {
+  if (product.image) {
+    return `<img src="${product.image}" alt="${product.name}" class="product-photo" />`;
+  }
+  return buildProductSvg(product);
+}
+
 function getFilteredProducts() {
   let list = PRODUCTS.filter((p) => {
     const matchCat = state.category === "All" || p.category === state.category;
@@ -247,7 +255,7 @@ function renderProducts() {
         <article class="product-card">
           <div class="product-art" style="background:${p.bg}" onclick="openQuickView(${p.id})">
             <span class="badge-off">${discountPct}% OFF</span>
-            ${buildProductSvg(p)}
+            ${renderProductVisual(p)}
           </div>
           <div class="product-body">
             <span class="product-cat">${p.category}</span>
@@ -365,7 +373,7 @@ window.openQuickView = function (id) {
   if (!p) return;
 
   qvBody.innerHTML = `
-    <div class="qv-art" style="background:${p.bg}">${buildProductSvg(p)}</div>
+    <div class="qv-art" style="background:${p.bg}">${renderProductVisual(p)}</div>
     <span class="product-cat">${p.category} &bull; ${p.size}</span>
     <h2 id="qvTitle">${p.name}</h2>
     <p style="color:#6b7280;font-size:0.92rem;">${p.description}</p>

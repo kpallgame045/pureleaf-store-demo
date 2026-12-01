@@ -352,6 +352,14 @@ body {
   cursor: pointer;
 }
 
+.product-photo {
+  max-width: 82%;
+  max-height: 84%;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+
 .badge-off {
   position: absolute;
   top: 10px;
